@@ -1,0 +1,50 @@
+
+# Initial Configuration #
+
+hostname R5
+
+lin con 0
+logging syn
+exit
+
+=========================================================
+
+# IP Address assign #
+
+interface eth 0/0
+des # To_R6 #
+ip add 10.0.7.1 255.255.255.252
+no shutdown
+exit
+
+interface eth 0/1
+des # To_R4 #
+ip add 10.0.5.2 255.255.255.252
+no shutdown
+exit
+
+interface lo1
+des # neighbor_session #
+ip add 5.5.5.5 255.255.255.255
+no shutdown
+exit
+
+=========================================================
+
+# OSPF Configuration #
+
+int ran eth 0/0-1, lo 1
+ip ospf 1 area 0
+exit
+
+=========================================================
+
+# BGP Configuration #
+
+router bgp 64514
+bgp confederation identifier 100
+neighbor 4.4.4.4 remote-as 64514
+neighbor 4.4.4.4 update-source lo1
+neighbor 6.6.6.6 remote-as 64514
+neighbor 6.6.6.6 update-source lo1
+exit
